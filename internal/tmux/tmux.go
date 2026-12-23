@@ -109,7 +109,7 @@ func ServerPID() (int, error) {
 
 func Jump(session, window, pane string) error {
 	if session != "" {
-		if _, err := run("switch-client", "-t", session); err != nil {
+		if _, err := run("switch-client", "-t", sessionTarget(session)); err != nil {
 			return err
 		}
 	}
@@ -137,7 +137,7 @@ func KillWindow(target string) error {
 }
 
 func KillSession(target string) error {
-	_, err := run("kill-session", "-t", target)
+	_, err := run("kill-session", "-t", sessionTarget(target))
 	return err
 }
 
@@ -205,6 +205,10 @@ func UnsetHooks(name, needle string) error {
 		}
 	}
 	return nil
+}
+
+func sessionTarget(name string) string {
+	return "=" + name + ":"
 }
 
 func run(args ...string) (string, error) {
